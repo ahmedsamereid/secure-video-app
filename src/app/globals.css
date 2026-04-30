@@ -1,0 +1,71 @@
+/* 1. في Tailwind v4 بنستخدم السطر ده فقط ونمسح الباقي */
+@import "tailwindcss";
+
+@theme {
+  /* تعريف ألوان الداشبورد اللي في الصورة بالظبط */
+  --color-dash-bg: #05070a;
+  --color-dash-card: #0d1117;
+  --color-dash-border: rgba(31, 41, 55, 0.5);
+  --color-accent-purple: #818cf8;
+  
+  /* 2. إضافة الأنيميشن بالطريقة الصحيحة لـ v4 عشان كلاس animate-float يشتغل */
+  --animate-float: float 5s ease-in-out infinite;
+}
+
+:root {
+  --primary: 251, 191, 36; /* Amber 400 */
+  --accent: 59, 130, 246;  /* Blue 500 */
+  --bg-dark: 2, 6, 23;    /* Slate 950 */
+}
+
+body {
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(251, 191, 36, 0.05) 0%, transparent 40%),
+    #020617;
+  color: #f8fafc;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Premium Noise Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* 3. تم تصليح الغلطة هنا وتحويل Trab إلى %3E */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 50;
+}
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(to bottom, #fbbf24, #3b82f6); 
+  border-radius: 10px; 
+}
+
+/* UI Elements */
+.glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #fbbf24 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }

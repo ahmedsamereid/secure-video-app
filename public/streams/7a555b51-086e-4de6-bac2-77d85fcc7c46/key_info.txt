@@ -1,0 +1,2 @@
+http://localhost:3000/api/video/key?id=7a555b51-086e-4de6-bac2-77d85fcc7c46
+F:\secure-video-app\public\streams\7a555b51-086e-4de6-bac2-77d85fcc7c46\video.key
